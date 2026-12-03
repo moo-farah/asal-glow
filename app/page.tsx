@@ -3,6 +3,7 @@ const page = () => {
     <>
       <h1>Asal</h1>
       <p>Glow</p>
+
     </>
   )
 }
