@@ -1,5 +1,5 @@
 import Link from "next/link"
-import { shopLinks } from "@/components/layout/nav-links"
+import { aboutLink } from "@/components/layout/nav-links"
 import { Button } from "@/components/ui/button"
 import { Separator } from "@/components/ui/separator"
 
@@ -12,11 +12,9 @@ export function SiteFooter() {
           Asal Glow. Honey for skin.
         </p>
         <nav className="flex items-center gap-2">
-          {shopLinks.map((link) => (
-            <Button key={link.href} variant="link" asChild>
-              <Link href={link.href}>{link.label}</Link>
-            </Button>
-          ))}
+          <Button variant="link" asChild>
+            <Link href={aboutLink.href}>{aboutLink.label}</Link>
+          </Button>
         </nav>
       </div>
     </footer>
