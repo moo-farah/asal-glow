@@ -1,14 +1,14 @@
 import Link from "next/link"
 import { Suspense } from "react"
+import { ClearCart } from "@/components/clear-cart"
+import { Button } from "@/components/ui/button"
 
 export default function SuccessPage({
   searchParams,
-}: {
-  searchParams: Promise<{ session_id?: string }>
-}) {
+}: PageProps<"/checkout/success">) {
   return (
-    <main className="mx-auto flex w-full max-w-xl flex-1 flex-col gap-4 px-6 py-16">
-      <Suspense fallback={<p className="text-sm text-muted-foreground">Loading…</p>}>
+    <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col gap-4 px-6 py-16">
+      <Suspense fallback={<p className="text-sm text-muted-foreground">Loading</p>}>
         <SuccessDetails searchParams={searchParams} />
       </Suspense>
     </main>
@@ -18,23 +18,25 @@ export default function SuccessPage({
 async function SuccessDetails({
   searchParams,
 }: {
-  searchParams: Promise<{ session_id?: string }>
+  searchParams: PageProps<"/checkout/success">["searchParams"]
 }) {
   const { session_id: sessionId } = await searchParams
+  const reference = Array.isArray(sessionId) ? sessionId[0] : sessionId
 
   return (
     <>
-      <h1 className="text-3xl font-medium tracking-tight">Payment received</h1>
-      <p className="text-sm text-muted-foreground">
-        Stripe is confirming the payment. The order is recorded when that
-        confirmation arrives, including for payment methods that settle later.
+      <ClearCart />
+      <h1 className="font-heading text-4xl text-foreground">Payment received</h1>
+      <p className="max-w-[36rem] leading-relaxed text-muted-foreground">
+        Stripe is confirming the payment. The order is saved when that
+        confirmation arrives, including when a payment method settles later.
       </p>
-      {sessionId ? (
-        <p className="text-sm text-muted-foreground">Reference {sessionId}</p>
+      {reference ? (
+        <p className="text-sm text-muted-foreground">Reference {reference}</p>
       ) : null}
-      <Link href="/" className="text-sm underline underline-offset-4">
-        Back to the shop
-      </Link>
+      <Button asChild variant="link" className="self-start">
+        <Link href="/">Back to the shop</Link>
+      </Button>
     </>
   )
 }

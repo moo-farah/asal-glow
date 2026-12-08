@@ -1,30 +1,39 @@
-import type { Metadata } from "next";
-import { SiteFooter } from "@/components/layout/site-footer";
-import { SiteHeader } from "@/components/layout/site-header";
-import { Toaster } from "@/components/ui/sonner";
-import "./globals.css";
+import { Literata, Syne } from "next/font/google"
+import type { Metadata } from "next"
+import { Toaster } from "@/components/ui/sonner"
+import { SiteHeader } from "@/components/site-header"
+import "./globals.css"
+
+const literata = Literata({
+  subsets: ["latin"],
+  variable: "--font-literata",
+})
+
+const syne = Syne({
+  subsets: ["latin"],
+  variable: "--font-syne",
+})
 
 export const metadata: Metadata = {
-  title: "Asal Glow",
-  description: "Shop Asal Glow.",
-};
+  title: {
+    default: "Asal Glow",
+    template: "%s · Asal Glow",
+  },
+  description:
+    "Honey skincare. A short range for cleansing, treating, and moisturizing.",
+}
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className="h-full antialiased"
-      style={{
-        fontFamily:
-          '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif',
-      }}
+      className={`${literata.variable} ${syne.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col">
         <SiteHeader />
         {children}
-        <SiteFooter />
         <Toaster />
       </body>
     </html>
-  );
+  )
 }
