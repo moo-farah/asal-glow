@@ -52,9 +52,9 @@
 }
 
 :root {
-  --font-sans: var(--font-literata), "Iowan Old Style", Palatino, serif;
-  --font-heading: var(--font-syne), "Avenir Next", "Segoe UI", sans-serif;
-  --font-geist-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-manrope), "Avenir Next", "Segoe UI", sans-serif;
+  --font-geist-mono: var(--font-source-code-pro);
   --burgundy: #430107;
   --powder: #ffefef;
   --amber: #fecd00;
